@@ -404,9 +404,59 @@ function renderSummary() {
 
 function refresh() { renderGroups(); renderSummary(); }
 
+// ─── 填寫進度（匿名）：只記錄家長填到哪一步，不傳送任何填寫內容 ───
+// 0 打開網頁 → 1 開始填資料 → 2 必填資料完成 → 3 選好校區 → 4 勾選活動 → 5 勾選同意 → 6 按下送出 → 7 送出成功
+const TRACK_PREVIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); // 本機預覽不寫入試算表，只顯示在畫面右下角
+const track = { vid: '', start: 0, best: -1, sentBest: -1, sentSecs: 0, blocked: '' };
+function newVisit() {
+  track.vid = Math.random().toString(36).slice(2, 10);
+  track.start = Date.now(); track.best = -1; track.sentBest = -1; track.sentSecs = 0; track.blocked = '';
+}
+function trackSrc() {
+  const q = location.search.slice(1);
+  if (q) return decodeURIComponent(q).slice(0, 40);
+  try { const h = document.referrer && new URL(document.referrer).hostname; return h && h !== location.hostname ? h : '直接開啟'; } catch { return '直接開啟'; }
+}
+function sendTrack(force) {
+  const secs = Math.round((Date.now() - track.start) / 1000);
+  if (!force && track.best <= track.sentBest) return;
+  if (force && track.best === track.sentBest && secs - track.sentSecs < 20 && !track.blocked) return;
+  track.sentBest = track.best; track.sentSecs = secs;
+  const body = { type: 'track', vid: track.vid, step: track.best, secs, blocked: track.blocked,
+    mobile: matchMedia('(pointer:coarse)').matches, src: trackSrc() };
+  track.blocked = '';
+  if (TRACK_PREVIEW) return previewTrack(body);
+  if (!API_URL) return;
+  try { fetch(API_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); } catch {}
+}
+function reach(step) { if (step > track.best) { track.best = step; sendTrack(false); } }
+function checkProgress() {
+  if (['parentName', 'phone', 'childName', 'childNameEn'].every(id => $(id).value.trim()) && /^09\d{8}$/.test($('phone').value.replace(/\D/g, ''))) reach(2);
+  if (state.campus) reach(3);
+  if (pickedItems().length) reach(4);
+  if ($('consent').checked) reach(5);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendTrack(true); });
+window.addEventListener('pagehide', () => sendTrack(true));
+
+const STEP_NAMES = ['打開網頁', '開始填資料', '必填資料完成', '選好校區', '勾選活動', '勾選同意', '按下送出', '送出成功'];
+function previewTrack(b) {
+  let box = $('trackPreview');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'trackPreview';
+    box.style.cssText = 'position:fixed;right:12px;bottom:84px;z-index:99;width:300px;max-height:45vh;overflow:auto;background:#1f2a37;color:#fff;font:12px/1.5 system-ui;border-radius:10px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+    box.innerHTML = '<b>預覽：會寫入「填寫進度」的紀錄</b><div style="opacity:.7">（本機預覽，不會真的送出）</div><ol id="trackLog" style="margin:6px 0 0;padding-left:18px"></ol>';
+    document.body.appendChild(box);
+  }
+  const li = document.createElement('li');
+  li.textContent = `${b.vid}｜步驟 ${b.step} ${STEP_NAMES[b.step]}｜${(b.secs / 60).toFixed(1)} 分` + (b.blocked ? `｜被擋：${b.blocked}` : '') + `｜${b.mobile ? '手機' : '電腦'}｜${b.src}`;
+  $('trackLog').appendChild(li);
+}
+
 // ─── 互動 ───
 document.addEventListener('change', e => {
   const t = e.target;
+  const inForm = !!t.closest('#form'); // 先記下來：勾選活動後清單會重畫，t 會離開畫面
   if (t.name === 'campus') {
     state.campus = t.value;
     for (const id of Object.keys(state.picked)) if (!byId(id)?.campus.split(',').includes(state.campus)) delete state.picked[id];
@@ -429,8 +479,12 @@ document.addEventListener('change', e => {
   } else if (t.name === 'sibling') {
     $('siblingInfo').hidden = t.value !== '是';
   }
+  if (inForm) { reach(1); checkProgress(); }
 });
-document.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid'));
+document.addEventListener('input', e => {
+  e.target.closest('.field')?.classList.remove('invalid');
+  if (e.target.closest('#form')) { reach(1); checkProgress(); }
+});
 $('toConfirm').onclick = () => $('confirm').scrollIntoView({ behavior: 'smooth' });
 
 function validate() {
@@ -459,6 +513,9 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   $('alert').classList.remove('show');
   const { msgs, first } = validate();
+  if (track.best < 6) track.best = 6;
+  if (msgs.length) track.blocked = msgs.join('、');
+  sendTrack(true);
   if (msgs.length) {
     showAlert('還有幾個地方需要補上：<ul>' + msgs.map(m => `<li>${m}</li>`).join('') + '</ul>');
     (first || $('alert')).scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -475,8 +532,9 @@ $('form').addEventListener('submit', async e => {
   $('submit').disabled = true; $('submit').textContent = '送出中…';
   try {
     const res = await send(payload);
-    if (res.ok) return showDone(res, payload);
+    if (res.ok) { reach(7); return showDone(res, payload); }
     if (res.problems) {
+      track.blocked = res.problems.map(p => `${p.title || p.id}：${p.reason}`).join('、'); sendTrack(true);
       if (res.sessions) state.sessions = res.sessions;
       res.problems.forEach(p => { delete state.picked[p.id]; });
       refresh();
@@ -519,6 +577,7 @@ $('again').onclick = async () => {
   // 保留家長資料，清空孩子與勾選，方便兄弟姊妹一起報名
   ['childName', 'childNameEn', 'kindergarten', 'elementary', 'note'].forEach(id => $(id).value = '');
   state.picked = {};
+  newVisit(); reach(1);
   $('done').hidden = true; $('form').hidden = false;
   try { state.sessions = await loadSessions(); } catch {}
   refresh();
@@ -530,6 +589,7 @@ function fitHeader() { document.documentElement.style.scrollPaddingTop = (docume
 window.addEventListener('resize', fitHeader);
 
 (async function init() {
+  newVisit(); reach(0);
   renderStatic();
   fitHeader();
   $('groups').innerHTML = '<div class="empty">載入場次中…</div>';
