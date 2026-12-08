@@ -41,16 +41,65 @@
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 
-  header { position: sticky; top: 0; z-index: 20; background: var(--brand); color: #fff; padding: 20px 0 18px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-  header .school { font-size: 14px; opacity: .85; letter-spacing: .05em; }
-  header h1 { margin: 2px 0 6px; font-size: 24px; line-height: 1.3; }
-  header p { margin: 0; opacity: .92; font-size: 15px; }
+  html { scroll-behavior: smooth; }
+  /* Section 01｜品牌歡迎與引導區：不固定在上方，避免佔掉手機畫面 */
+  header.hero { background: var(--brand); color: #fff; padding: 26px 0 24px; }
+  .hero .school { font-size: 13px; opacity: .85; letter-spacing: .06em; }
+  .hero .school .en { font-weight: 700; letter-spacing: .12em; }
+  .hero h1 { margin: 6px 0 10px; font-size: 28px; line-height: 1.35; }
+  .hero p { margin: 0; opacity: .92; font-size: 15px; }
+  .hero-cta { margin-top: 18px; display: grid; gap: 10px; }
+  .btn-light { display: block; text-align: center; background: #fff; color: var(--brand); text-decoration: none; }
+  .hero-skip { color: #fff; opacity: .9; font-size: 14px; text-align: center; text-underline-offset: 3px; }
   @media (max-width: 560px) {
-    header { padding: 12px 0 10px; }
-    header .school { font-size: 12px; }
-    header h1 { font-size: 19px; margin: 0 0 4px; }
-    header p { font-size: 13px; line-height: 1.5; }
+    header.hero { padding: 20px 0 20px; }
+    .hero h1 { font-size: 24px; }
+    .hero p { font-size: 14px; line-height: 1.6; }
   }
+
+  /* Section 02｜活動導覽區 */
+  .explore { padding: 26px 0 6px; }
+  .explore > h2 { margin: 0 0 4px; font-size: 21px; }
+  .explore .lead { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .acts { display: grid; gap: 12px; }
+  .act { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: .15s; }
+  .act:hover { border-color: #c9d6e8; }
+  .act:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .act .act-label { background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 700; padding: 8px 16px; }
+  .act .photo { aspect-ratio: 4 / 3; background: #d8dee6 center 42% / cover no-repeat; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; }
+  .act:not(.featured) .photo { aspect-ratio: 16 / 9; background-position: center 55%; }
+  .act .act-in { padding: 14px 16px 16px; }
+  .act-head { display: flex; gap: 12px; align-items: flex-start; }
+  .act-icon { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; }
+  .act-icon svg { width: 20px; height: 20px; }
+  .act h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .act .sub { margin: 1px 0 0; color: var(--muted); font-size: 14px; }
+  .act .body { margin: 10px 0 0; font-size: 14px; color: var(--ink); }
+  .act .note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff6df; color: #7a5200; font-size: 14px; font-weight: 600; line-height: 1.6; }
+  .act .info { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .act .info li { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: #f1efe9; color: var(--muted); }
+  .act .info li.free { background: #e7f4ec; color: var(--ok); font-weight: 700; }
+  .act .go { margin-top: 12px; color: var(--brand); font-weight: 700; font-size: 15px; }
+  .act.featured { border: 2px solid var(--brand); }
+  .act.featured h3 { font-size: 22px; color: var(--brand); }
+  .act.featured .sub { font-size: 15px; }
+  .act.featured .go { display: block; text-align: center; background: var(--brand); color: #fff; border-radius: 12px; padding: 12px; }
+
+  /* Section 03｜報名安心引導 */
+  .reassure { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 22px 20px; margin: 20px 0 8px; scroll-margin-top: 12px; }
+  .reassure h2 { margin: 0 0 12px; font-size: 19px; line-height: 1.45; }
+  .reassure ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+  .reassure ul li { padding-left: 24px; position: relative; opacity: .95; }
+  .reassure ul li::before { content: "✓"; position: absolute; left: 0; color: #8fd3a8; font-weight: 700; }
+  .reassure ol { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 8px; counter-reset: s; }
+  .reassure ol li { counter-increment: s; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+  .reassure ol li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+
+  /* 從活動卡片帶過來時，短暫標示目標區塊 */
+  .flash { animation: flash 1.8s ease-out; }
+  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+  .group { border-radius: 12px; scroll-margin-top: 12px; }
+  .focus-hint { background: #fff4ec; color: #8a3f12; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 12px; }
 
   .demo { background: var(--warn-soft); color: #7a4d0b; border: 1px solid #f1d49b; border-radius: 10px; padding: 10px 14px; margin: 16px 0 0; font-size: 14px; }
 
@@ -79,11 +128,23 @@
   .chips input { margin: 0; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+  /* 校區卡片：選之前就看得到服務國小與地址 */
   .campuses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .campuses { grid-template-columns: 1fr; } }
+  .campus { position: relative; display: block; cursor: pointer; }
   .campus input { position: absolute; opacity: 0; }
-  .campus span { display: block; text-align: center; padding: 14px 8px; border: 2px solid var(--line); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer; transition: .15s; }
-  .campus input:checked + span { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
-  .campus input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .campus .cbox { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px 16px; border: 2px solid var(--line); border-radius: 12px; transition: .15s; background: #fff; }
+  .campus .cname { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 18px; }
+  .campus .cname::after { content: ""; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #cfcac0; flex: none; box-sizing: border-box; }
+  .campus .cschools { font-size: 14px; line-height: 1.5; }
+  .campus .cschools b { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .campus .caddr { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .campus input:checked + .cbox { border-color: var(--brand); background: var(--brand-soft); }
+  .campus input:checked + .cbox .cname { color: var(--brand); }
+  .campus input:checked + .cbox .cname::after { border: 6px solid var(--brand); background: #fff; }
+  .campus input:focus-visible + .cbox { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .campus-other { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+  .campus-other a { color: #06c755; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin: 0 2px; }
   .campus-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
 
   .group { margin-top: 22px; }
@@ -151,20 +212,63 @@
 </head>
 <body>
 
-<header>
+<header class="hero">
   <div class="wrap">
-    <div class="school" id="schoolName"></div>
-    <h1>2027 升小一｜課程與活動報名</h1>
-    <p>此網頁用於報名2027耶加升小一相關課程。報名資訊送出後，將由耶加學務老師與您聯繫，確認名額與繳費方式。</p>
+    <div class="school"><span id="schoolName"></span>｜<span class="en">2027 FIRST GRADE</span></div>
+    <h1>好的教育選擇，<br>從認識與體驗開始。</h1>
+    <p>耶加為即將升上小一的孩子與爸爸媽媽，準備了一系列認識耶加、體驗學習與幼小銜接的活動。歡迎依照您與孩子的需求，自由選擇適合的活動，一起為孩子的小學生活做好準備。</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#explore">探索升小一活動 ↓</a>
+      <a class="hero-skip" href="#signup">已選好活動？直接前往報名 →</a>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="demo" id="demoBanner" hidden></div>
 
+  <section class="explore" id="explore">
+    <h2>認識耶加，您可以從這裡開始！</h2>
+    <p class="lead">從爸爸媽媽的教育規劃，到孩子的親身體驗，選擇適合您的活動，一次完成報名。</p>
+    <div class="acts" id="acts"></div>
+  </section>
+
+  <section class="reassure" id="signup">
+    <h2>先認識、再體驗，<br>找到適合孩子的教育選擇。</h2>
+    <ul>
+      <li>一次填寫資料，即可依需求報名多項活動。</li>
+      <li>可先查看活動場次與費用，再決定是否報名。</li>
+      <li>送出資料後，將由耶加學務老師聯繫確認。</li>
+      <li>報名體驗活動或說明會，不等同於正式入學。</li>
+    </ul>
+    <ol>
+      <li>選擇校區</li>
+      <li>選擇活動與場次</li>
+      <li>填寫家長與孩子資料</li>
+      <li>確認報名內容與費用</li>
+      <li>送出報名</li>
+    </ol>
+  </section>
+
   <form id="form" novalidate>
+    <section class="card" id="campusCard">
+      <div class="step"><span class="num">1</span><h2>選擇校區</h2></div>
+      <p class="focus-hint" id="focusHint" hidden></p>
+      <p class="hint">請依孩子預計就讀的國小選擇校區，選好後下面只會顯示該校區的場次。</p>
+      <div class="campuses" id="campuses"></div>
+      <p class="campus-other">預計就讀的國小不在名單中？請選擇離您最近的校區，或透過<a href="https://lin.ee/pSgYHZCq" target="_blank" rel="noopener">耶加官方LINE</a>詢問。</p>
+      <p class="campus-note" id="campusNote" hidden></p>
+      <div class="field" id="campusField"><div class="err">請選擇校區</div></div>
+    </section>
+
     <section class="card">
-      <div class="step"><span class="num">1</span><h2>家長與孩子資料</h2></div>
+      <div class="step"><span class="num">2</span><h2>選擇活動與場次</h2></div>
+      <p class="hint">每個類別擇一報名，不參加的類別留空即可。</p>
+      <div id="groups"><div class="empty">請先在上方選擇校區</div></div>
+    </section>
+
+    <section class="card">
+      <div class="step"><span class="num">3</span><h2>填寫家長與孩子資料</h2></div>
       <div class="grid">
         <div class="field"><label class="lbl" for="parentName">家長姓名<span class="req">*</span></label><input type="text" id="parentName" autocomplete="name"><div class="err">請填寫家長姓名</div></div>
         <div class="field"><label class="lbl" for="phone">手機<span class="req">*</span></label><input type="tel" id="phone" inputmode="numeric" placeholder="0912345678" autocomplete="tel"><div class="err">請填 09 開頭的 10 碼手機</div></div>
@@ -188,25 +292,12 @@
       <div class="hp" aria-hidden="true"><label>網站<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
     </section>
 
-    <section class="card">
-      <div class="step"><span class="num">2</span><h2>選擇校區</h2></div>
-      <p class="hint">選好校區後，下面只會顯示該校區的場次。</p>
-      <div class="campuses" id="campuses"></div>
-      <p class="campus-note" id="campusNote" hidden></p>
-      <div class="field" id="campusField"><div class="err">請選擇校區</div></div>
-    </section>
-
-    <section class="card">
-      <div class="step"><span class="num">3</span><h2>選擇想參加的活動</h2></div>
-      <p class="hint">每個類別擇一報名，不參加的類別留空即可。</p>
-      <div id="groups"><div class="empty">請先在上方選擇校區</div></div>
-    </section>
-
     <section class="card" id="confirm">
-      <div class="step"><span class="num">4</span><h2>確認並送出</h2></div>
+      <div class="step"><span class="num">4</span><h2>確認報名內容與費用</h2></div>
       <ul class="summary" id="summary"></ul>
       <div class="fee"><span>預估費用</span><span id="fee">NT$0</span></div>
       <p class="fee-note" id="feeNote">實際費用以學務老師確認為準；免費體驗與說明會不收費，英語選擇「先試上」者，決定報名後才收費。</p>
+      <div class="step" style="margin-top:20px"><span class="num">5</span><h2>送出報名</h2></div>
       <div class="field"><label class="lbl" for="note">想告訴我們的事（選填）</label><textarea id="note" rows="3" placeholder="例如：方便聯絡的時段、孩子的英語程度"></textarea></div>
       <label class="consent"><input type="checkbox" id="consent"><span>我已閱讀下方「個人資料蒐集告知事項」，並同意 A Plus 耶加教育機構使用以上資料，聯繫本次課程與活動的報名、繳費及上課相關事宜。</span></label>
       <details class="privacy"><summary>個人資料蒐集告知事項（點此展開）</summary><ol><li><b>蒐集單位：</b>A Plus 耶加教育機構。</li><li><b>蒐集目的：</b>辦理 2027 升小一課程、免費體驗、幼兒英語與說明會之報名、名額確認、繳費與上課通知等聯繫事宜。</li><li><b>資料類別：</b>家長姓名、手機；孩子中文及英文姓名、目前就讀幼兒園、預計就讀國小；在校兄姊資料（如有填寫）。</li><li><b>利用期間、地區、對象與方式：</b>自報名起至本招生季結束後一年內，於中華民國境內，由本機構招生相關人員以電子方式處理；資料存放於本機構使用之 Google 雲端服務，不提供給其他第三人。</li><li><b>您的權利：</b>您可隨時透過官方 LINE 或至各校區櫃台，請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用，或刪除您的個人資料。</li><li><b>不提供的影響：</b>必填欄位未填寫時，將無法完成報名。</li></ol></details>
@@ -246,21 +337,53 @@ const COMBO_DISCOUNT = 2000;
 const CAMPUSES = ['龍華', '總校', '左新'];
 const SOURCES = ['紙本 DM', '校慶活動', '短影音／社群', '官方 LINE', '官方網站', '親友介紹', '哥哥姊姊在本校', '其他'];
 const GROUPS = [
+  { cat: '說明會', title: '升小一實體說明會', tag: '免費', free: true, desc: '擇一報名，並選擇出席人數。也可以先觀看<a href="https://pse.is/9utqsv" target="_blank" rel="noopener">線上說明會 ↗</a>或預約<a href="https://client.beautinq.com/shop/91e62d71-7139-451a-9eca-5c26c1a91c9e/appointment/services" target="_blank" rel="noopener">一對一諮詢 ↗</a>。', single: true },
   { cat: '體驗', title: '週間免費正音體驗', tag: '免費', free: true, desc: '每場 1 小時，擇一報名。', single: true },
-  { cat: '正音', title: '幼兒正音正式課', tag: '每期 NT$3,500', desc: '每期 7 堂，週六上課，每班上限 12 人，擇一報名。', single: true },
   { cat: '英語', title: 'Phonics Players 幼兒英語', tag: '每期 NT$2,400', single: true, desc: '每期 4 堂，擇一報名。與正音合報，每組折抵 NT$2,000。' },
-  { cat: '說明會', title: '升小一實體說明會', tag: '免費', free: true, desc: '擇一報名，並選擇出席人數。也可以先觀看<a href="https://pse.is/9utqsv" target="_blank" rel="noopener">線上說明會 ↗</a>或預約<a href="https://client.beautinq.com/shop/91e62d71-7139-451a-9eca-5c26c1a91c9e/appointment/services" target="_blank" rel="noopener">一對一諮詢 ↗</a>。', single: true }
+  { cat: '正音', title: '幼兒正音正式課', tag: '每期 NT$3,500', desc: '每期 7 堂，週六上課，每班上限 12 人，擇一報名。', single: true }
 ];
 
+// ─── 活動導覽卡片：調整招生重點時只要改這裡 ───
+// show：是否顯示；順序＝顯示順序；FEATURED：放大顯示的主推活動（網址加 ?event=… 時改推該活動）
+// photo：照片檔名（放在網站資料夾），留空就不顯示照片區；pos：照片對齊位置（選填，例如 'center 30%'）；ratio：照片框比例（選填，海報等不能裁切的圖用原圖比例，例如 '3 / 2'）
+const FEATURED = 'seminar';
+const ACTIVITIES = [
+  { key: 'seminar', cat: '說明會', show: true, icon: 'users', label: '近期重點活動',
+    title: '升小一家長說明會', sub: '為孩子的小學六年，做好第一步規劃。',
+    body: '在為孩子做選擇之前，先認識耶加的教育理念、英語學習方式與小學六年的課後教育規劃，讓爸爸媽媽在充分了解後，找到適合孩子的教育選擇。',
+    note: '爸爸媽媽參加說明會的同時，我們也為大班升小一的孩子準備了英語手作體驗課程，孩子可以一起來參加！',
+    info: ['免費參加', '每場約 2 小時', '可選擇出席人數'], cta: '查看說明會場次', photo: 'seminar-poster.jpg', ratio: '3 / 2' },
+  { key: 'trial', cat: '體驗', show: true, icon: 'spark', label: '推薦活動',
+    title: '免費正音體驗課', sub: '給孩子的第一次課堂體驗。',
+    body: '透過遊戲、感官探索與注音拼讀，讓孩子親身感受不一樣的學習方式。',
+    info: ['免費體驗', '60 分鐘', '週間晚上'], cta: '查看體驗場次', photo: 'trial2.jpg', pos: 'center 40%' },
+  { key: 'english', cat: '英語', show: true, icon: 'abc', label: '推薦活動',
+    title: '幼兒英語・國際拼讀玩家', sub: '開啟孩子的英語學習旅程。',
+    body: '從聲音與拼讀出發，透過英語學習活動，陪伴孩子踏出英語學習的第一步。',
+    info: ['每期 4 堂', 'NT$2,400', '可先試上 1 堂'], cta: '查看課程與試上資訊', photo: 'english.jpg' },
+  { key: 'zhuyin', cat: '正音', show: true, icon: 'book', label: '推薦活動',
+    title: '週六正音課程', sub: '為小學生活提前做好準備。',
+    body: '循序漸進建立孩子的注音認讀與拼讀基礎，陪伴孩子迎接小一學習生活。',
+    info: ['每期 7 堂', 'NT$3,500', '與英語合報每組折抵 NT$2,000'], cta: '查看課程梯次', photo: 'zhuyin.jpg', pos: 'center 8%' }
+];
+// 廣告專用入口：?event=seminar／trial／english／zhuyin（phonics 也視為正音體驗課）
+const EVENT_ALIASES = { seminar: 'seminar', trial: 'trial', phonics: 'trial', english: 'english', zhuyin: 'zhuyin' };
+const ICONS = {
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 13.8c1.9.6 3 2.4 3 5.2"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+  abc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l3.5-10L10 17M4.3 13.5h4.4"/><path d="M13 7v10h3.2a2.6 2.6 0 0 0 0-5.2H13M13 11.8h2.7a2.4 2.4 0 0 0 0-4.8H13"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></svg>'
+};
+
 const CAMPUS_INFO = {
-  '龍華': '校區地址：高雄市鼓山區富農路96號 / 服務範圍：龍華國小、中山國小、新上國小',
-  '總校': '校區地址：高雄市左營區文府路488號 / 服務範圍：文府國小、福山國小',
-  '左新': '校區地址：高雄市左營區曾子路290號 / 服務範圍：新光國小、新民國小'
+  '龍華': { addr: '高雄市鼓山區富農路96號', schools: '龍華國小、中山國小、新上國小' },
+  '總校': { addr: '高雄市左營區文府路488號', schools: '文府國小、福山國小' },
+  '左新': { addr: '高雄市左營區曾子路290號', schools: '新光國小、新民國小' }
 };
 const campusText = c => c === '總校' ? c : c + '校';
 
 const $ = id => document.getElementById(id);
-const state = { sessions: [], campus: '', picked: {} }; // picked[id] = { mode, people }
+const state = { sessions: [], campus: '', picked: {}, focusCat: '' }; // picked[id] = { mode, people }；focusCat＝從活動卡片點進來、選好校區後要帶去的類別
 
 // 示範資料：與 Code.gs 的 SEED_SESSIONS 相同，正式上線後改由試算表「場次設定」提供
 const DEMO = [
@@ -328,9 +451,60 @@ const campusLabel = c => c.split(',').length > 1 ? c.split(',').join('＋') + '�
 function renderStatic() {
   $('schoolName').textContent = SCHOOL_NAME;
   $('campuses').innerHTML = CAMPUSES.map(c =>
-    `<label class="campus"><input type="radio" name="campus" value="${c}"><span>${campusText(c)}</span></label>`).join('');
+    `<label class="campus"><input type="radio" name="campus" value="${c}"><span class="cbox">
+      <span class="cname">${campusText(c)}</span>
+      <span class="cschools"><b>服務國小</b>${CAMPUS_INFO[c].schools}</span>
+      <span class="caddr">${CAMPUS_INFO[c].addr}</span></span></label>`).join('');
   $('sources').innerHTML = SOURCES.map(s => `<label><input type="checkbox" value="${s}"> ${s}</label>`).join('');
 }
+
+const EVENT_KEY = EVENT_ALIASES[(new URLSearchParams(location.search).get('event') || '').toLowerCase()] || '';
+
+function renderActivities() {
+  const featured = EVENT_KEY || FEATURED;
+  const list = ACTIVITIES.filter(a => a.show);
+  list.sort((a, b) => (b.key === featured) - (a.key === featured));
+  $('acts').innerHTML = list.map(a => {
+    const big = a.key === featured;
+    const photo = a.photo ? `<div class="photo" style="background-image:url('${esc(a.photo)}')${a.pos ? `;background-position:${esc(a.pos)}` : ''}${a.ratio ? `;aspect-ratio:${esc(a.ratio)}` : ''}" role="img" aria-label="${esc(a.title)}"></div>`
+      : (big && TRACK_PREVIEW ? '<div class="photo">（預覽）耶加真實活動照片放這裡<br>沒有照片時，正式網頁不顯示這一塊</div>' : '');
+    const info = a.info.map(x => `<li class="${/免費/.test(x) ? 'free' : ''}">${esc(x)}</li>`).join('');
+    return `<article class="act ${big ? 'featured' : ''}" data-go="${a.cat}" tabindex="0" role="button" aria-label="${esc(a.cta)}：${esc(a.title)}">
+      ${big ? `<div class="act-label">${esc(a.label)}</div>` : ''}${photo}
+      <div class="act-in">
+        <div class="act-head">${big ? '' : `<span class="act-icon">${ICONS[a.icon] || ''}</span>`}
+          <div><h3>${esc(a.title)}</h3><p class="sub">${esc(a.sub)}</p></div></div>
+        <p class="body">${esc(a.body)}</p>
+        ${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}
+        <ul class="info">${info}</ul>
+        <div class="go">${esc(a.cta)} →</div>
+      </div></article>`;
+  }).join('');
+}
+
+// 點活動卡片：還沒選校區就先帶到校區，選好後自動帶到該活動；已選校區就直接帶到該活動。不會自動幫家長勾選場次。
+function goToActivity(cat) {
+  reach(1);
+  const a = ACTIVITIES.find(x => x.cat === cat);
+  if (!state.campus) {
+    state.focusCat = cat;
+    $('focusHint').textContent = `請先選擇校區，選好後會直接帶您到「${a ? a.title : cat}」的場次。`;
+    $('focusHint').hidden = false;
+    flash($('campusCard'));
+    $('campusCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else revealGroup(cat);
+}
+function revealGroup(cat) {
+  state.focusCat = '';
+  $('focusHint').hidden = true;
+  const g = document.querySelector(`.group[data-cat="${cat}"]`);
+  if (!g) return;
+  g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  flash(g);
+}
+function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+document.addEventListener('click', e => { const c = e.target.closest('[data-go]'); if (c && !e.target.closest('a')) goToActivity(c.dataset.go); });
+document.addEventListener('keydown', e => { const c = e.target.closest?.('[data-go]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goToActivity(c.dataset.go); } });
 
 function renderGroups() {
   if (!state.campus) { $('groups').innerHTML = '<div class="empty">請先在上方選擇校區</div>'; return; }
@@ -338,7 +512,7 @@ function renderGroups() {
   $('groups').innerHTML = GROUPS.map(g => {
     const list = mine.filter(s => s.category === g.cat);
     const body = list.length ? list.map(optHtml).join('') : '<div class="empty">目前沒有開放報名的場次</div>';
-    return `<div class="group">
+    return `<div class="group" data-cat="${g.cat}">
       <h3>${g.title}<span class="tag ${g.free ? 'free' : ''}">${g.tag}</span></h3>
       <p class="desc">${g.desc}</p>
       <div class="opts">${body}</div></div>`;
@@ -405,7 +579,7 @@ function renderSummary() {
 function refresh() { renderGroups(); renderSummary(); }
 
 // ─── 填寫進度（匿名）：只記錄家長填到哪一步，不傳送任何填寫內容 ───
-// 0 打開網頁 → 1 開始填資料 → 2 必填資料完成 → 3 選好校區 → 4 勾選活動 → 5 勾選同意 → 6 按下送出 → 7 送出成功
+// 0 打開網頁 → 1 開始操作 → 2 選好校區 → 3 勾選活動 → 4 必填資料完成 → 5 勾選同意 → 6 按下送出 → 7 送出成功
 const TRACK_PREVIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); // 本機預覽不寫入試算表，只顯示在畫面右下角
 const track = { vid: '', start: 0, best: -1, sentBest: -1, sentSecs: 0, blocked: '' };
 function newVisit() {
@@ -431,15 +605,15 @@ function sendTrack(force) {
 }
 function reach(step) { if (step > track.best) { track.best = step; sendTrack(false); } }
 function checkProgress() {
-  if (['parentName', 'phone', 'childName', 'childNameEn'].every(id => $(id).value.trim()) && /^09\d{8}$/.test($('phone').value.replace(/\D/g, ''))) reach(2);
-  if (state.campus) reach(3);
-  if (pickedItems().length) reach(4);
+  if (state.campus) reach(2);
+  if (pickedItems().length) reach(3);
+  if (['parentName', 'phone', 'childName', 'childNameEn'].every(id => $(id).value.trim()) && /^09\d{8}$/.test($('phone').value.replace(/\D/g, ''))) reach(4);
   if ($('consent').checked) reach(5);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendTrack(true); });
 window.addEventListener('pagehide', () => sendTrack(true));
 
-const STEP_NAMES = ['打開網頁', '開始填資料', '必填資料完成', '選好校區', '勾選活動', '勾選同意', '按下送出', '送出成功'];
+const STEP_NAMES = ['打開網頁', '開始操作', '選好校區', '勾選活動', '必填資料完成', '勾選同意', '按下送出', '送出成功'];
 function previewTrack(b) {
   let box = $('trackPreview');
   if (!box) {
@@ -461,9 +635,8 @@ document.addEventListener('change', e => {
     state.campus = t.value;
     for (const id of Object.keys(state.picked)) if (!byId(id)?.campus.split(',').includes(state.campus)) delete state.picked[id];
     $('campusField').classList.remove('invalid');
-    $('campusNote').textContent = CAMPUS_INFO[state.campus] || '';
-    $('campusNote').hidden = !CAMPUS_INFO[state.campus];
     refresh();
+    if (state.focusCat) { const c = state.focusCat; setTimeout(() => revealGroup(c), 120); }
   } else if (t.dataset.pick) {
     const s = byId(t.dataset.pick);
     // 每個類別擇一報名：勾新的就取消同類別原本的勾選
@@ -496,13 +669,13 @@ function validate() {
   ];
   const msgs = [];
   let first = null;
+  if (!state.campus) { $('campusField').classList.add('invalid'); first = $('campuses'); msgs.push('請選擇校區'); }
+  if (!pickedItems().length) { first ||= $('groups'); msgs.push('請至少勾選一個活動'); }
   for (const [id, ok] of checks) {
     const bad = !ok($(id).value);
     $(id).closest('.field').classList.toggle('invalid', bad);
     if (bad) { first ||= $(id); msgs.push($(id).closest('.field').querySelector('.err').textContent); }
   }
-  if (!state.campus) { $('campusField').classList.add('invalid'); first ||= $('campuses'); msgs.push('請選擇校區'); }
-  if (!pickedItems().length) msgs.push('請至少勾選一個活動');
   if (!$('consent').checked) msgs.push('請勾選同意個資使用');
   return { msgs, first };
 }
@@ -549,7 +722,8 @@ $('form').addEventListener('submit', async e => {
 });
 
 async function send(payload) {
-  if (!API_URL) {
+  if (!API_URL || TRACK_PREVIEW) { // 本機預覽不會真的送出
+
     await new Promise(r => setTimeout(r, 600));
     const items = pickedItems();
     const extra = i => i.s.category === '說明會' ? `（${i.people} 人）` : i.mode === '試聽' ? '（先試上第 1 堂）' : '';
@@ -581,16 +755,19 @@ $('again').onclick = async () => {
   $('done').hidden = true; $('form').hidden = false;
   try { state.sessions = await loadSessions(); } catch {}
   refresh();
-  $('childName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  $('campusCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
 // 上方標題列固定不動：捲動定位時預留標題列高度，避免欄位被蓋住
-function fitHeader() { document.documentElement.style.scrollPaddingTop = (document.querySelector('header').offsetHeight + 12) + 'px'; }
+function fitHeader() { document.documentElement.style.scrollPaddingTop = '12px'; }
 window.addEventListener('resize', fitHeader);
 
 (async function init() {
   newVisit(); reach(0);
   renderStatic();
+  renderActivities();
+  if (TRACK_PREVIEW) { $('demoBanner').textContent = '本機預覽：場次與名額是正式資料，但按「送出報名」不會真的報名，也不會寫入試算表。'; $('demoBanner').hidden = false; }
+  if (EVENT_KEY) state.focusCat = ACTIVITIES.find(a => a.key === EVENT_KEY)?.cat || '';
   fitHeader();
   $('groups').innerHTML = '<div class="empty">載入場次中…</div>';
   try {
